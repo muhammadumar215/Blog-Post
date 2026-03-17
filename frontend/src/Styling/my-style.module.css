@@ -1,0 +1,343 @@
+.loginContainer {
+  width: 100%;
+  max-width: 400px;    /* form never becomes too wide */
+  margin: 100px auto;  /* center on all screens */
+  padding: 40px;       /* safe spacing on mobile */
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.border{
+    border-style: solid;
+    border-radius: 7px ;
+    padding: 8px;
+    outline-color: blue;
+
+    width: 100%;        /* important for mobile responsiveness */
+    max-width: 350px;   /* good size on PC */
+    box-sizing: border-box;
+}
+.image{
+    height: 200px; 
+    width: 200px;
+    border-radius: 50%;
+    object-fit: cover; 
+}
+.createPostContainer{
+  width: 100%;
+  max-width: 450px;
+  margin: 100px auto;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.createPostinputfield{
+    width: 100%;
+    max-width: 450px;
+    margin: 5px;
+    border: none;
+    border-radius: 7px ;
+    padding: 8px;
+    outline-color: blue;
+    box-sizing: border-box;
+
+}
+.createPosttextarea{
+    width: 100%; /* mobile shrinks automatically */
+    max-width: 700px; /* desktop gets big like cols=70 */
+    min-height: 350px; /* looks like rows=30 */
+    margin: 5px;
+    border: none;
+    border-radius: 7px ;
+    outline-color: blue;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+}
+.sidebardiv{
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f5f5;
+    width: 200px;
+    height: 100vh;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+}
+.sidebarbutton{
+    width: 100%;
+    padding: 10px ;
+    margin: 5px 0 ;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+
+
+.blogheading {
+  color: #ffffff;
+  text-align: center;
+}
+
+
+.blogauthor {
+  width: 90%;
+  max-width: 800px;
+  color: #d3d3d3;
+  font-size: 14px;
+  font-family: sans-serif;
+  font-style: italic;
+  display: block;
+}
+
+.blogimage {
+  width: 90%;
+  max-width: 800px;
+  height: auto;
+  margin: 20px auto;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.blogcontent {
+  color: #dddddd;
+  line-height: 1.7;
+  margin: 20px auto;
+  font-size: 16px;
+  font-family: sans-serif;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+@media (max-width: 768px) {
+  .blogimage {
+    max-width: 100% !important;
+  }
+    .blogcontent {
+    margin-left: 5px !important;
+    margin-right: 5px !important;
+  }
+
+  
+}
+@media (min-width: 1000px) {
+  .blogcontent{
+    margin-left: 25px;
+    margin-right: 25px;
+  }
+}
+
+.likebutton {
+  background-color: #1d4ed8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.likebutton:hover {
+  background-color: #2563eb;
+}
+
+.dashboardContainer {
+  display: flex;              /* puts sidebar + posts side by side */
+  min-height: 100vh;          /* full screen height */
+}
+.mainContent {
+  flex: 1;                    /* takes all remaining width */
+  padding: 20px;
+  margin-left: 230px;
+  overflow-y: auto;           /* scroll if posts overflow */
+}
+.menuButton {
+  display: none; 
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #ff0062;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 22px;
+  z-index: 2000;
+}
+@media(max-width: 768px) {
+  .mainContent{
+    margin-left: 0 !important;;
+    width: 100%;
+  }
+ .sidebardiv {
+    width: 200px;
+    left: -200px;             /* hidden */
+    transition: left 0.3s ease;
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    z-index: 1500;
+  }
+
+  .sidebardiv.open {
+    left: 0;                  /* visible */
+  }
+  .menuButton{
+    display: block;
+  }
+  
+}
+
+.comment{
+    border-style: solid;
+    border-radius: 7px ;
+    padding: 8px;
+    outline-color: blue;
+    margin-top: 10px;
+}
+
+.commentButton{
+  margin-left: 5px;
+  border-radius: 7px;
+  padding: 10px;
+  cursor: pointer;
+  color: white;
+  font-family: sans-serif;
+  background-color: #e61111;
+  border: none;
+}
+
+.uploadForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.fileLabel {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.fileLabel:hover {
+  background-color: #0056b3;
+}
+
+.fileInput {
+  display: none; /* hide ugly default file input */
+}
+
+.updateBtn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.updateBtn:hover {
+  background-color: #218838;
+}
+
+.chooseeditfile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px;
+  background-color: white;
+  border-radius: 7px;
+  box-sizing: border-box;
+  max-width: 300px;    /* <-- FIX */
+  width: 90%;         /* so it shrinks on mobile but stays centered */
+  margin-left: auto;   /* center */
+  margin-right: auto;  /* center */
+
+}
+.choosefile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  padding: 30px;
+  background-color: white;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+.choosefileLabel {
+  background-color: white;
+  color: rgb(26, 23, 218);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.choosefileLabel:hover {
+  background-color: #0056b3;
+}
+
+.choosefileInput {
+  display: none; /* hide ugly default file input */
+}
+
+.commentRow{
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 10px;
+  width: max-content;
+}
+
+.commentRow:hover{
+  background-color:rgb(141, 143, 143);
+  padding: 5px;
+  border-radius: 12px;
+}
+.commentRow:hover .removedefaultButton{
+ opacity: 1;
+}
+
+
+.removedefaultButton{
+  opacity: 0;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dropdown{
+  position: relative;
+}
+.dropdown-content{
+  position: absolute;
+  display: none;
+  background-color: #f9f9f9;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px 0px rgba(202, 9, 9, 0.2);
+}
+.postCard {
+  background: #2f333b;    /* lighter than body so gap is visible */
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 850px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
